@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards - Study Smarter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎴 Flashcards</h1>
+            <button id="themeToggle" class="btn-icon" title="Toggle theme">🌙</button>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="decks">My Decks</button>
+            <button class="tab-btn" data-tab="study">Study</button>
+            <button class="tab-btn" data-tab="create">Create</button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Decks View -->
+            <section id="decksView" class="view active">
+                <div class="section-header">
+                    <h2>Your Decks</h2>
+                    <button id="addDeckBtn" class="btn-primary">+ New Deck</button>
+                </div>
+                <div id="decksGrid" class="decks-grid">
+                    <!-- Decks will be rendered here -->
+                </div>
+            </section>
+
+            <!-- Study View -->
+            <section id="studyView" class="view">
+                <div id="studyContainer" class="study-container">
+                    <div class="study-header">
+                        <button id="backToDecks" class="btn-secondary">← Back</button>
+                        <div class="study-info">
+                            <span id="studyDeckName">Deck Name</span>
+                            <span id="studyMode" class="mode-badge">Study Mode</span>
+                        </div>
+                        <div class="study-controls">
+                            <button id="shuffleBtn" class="btn-icon" title="Shuffle">🔀</button>
+                            <button id="modeToggle" class="btn-secondary">Switch to Quiz</button>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div id="progressFill" class="progress-fill"></div>
+                        </div>
+                        <span id="progressText" class="progress-text">1 / 10</span>
+                    </div>
+
+                    <!-- Flashcard -->
+                    <div class="card-container">
+                        <div id="flashcard" class="flashcard">
+                            <div class="flashcard-inner">
+                                <div class="flashcard-front">
+                                    <span id="cardFront" class="card-content">Front</span>
+                                    <span class="card-hint">Click to flip</span>
+                                </div>
+                                <div class="flashcard-back">
+                                    <span id="cardBack" class="card-content">Back</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Input (hidden by default) -->
+                    <div id="quizInputContainer" class="quiz-input-container hidden">
+                        <input type="text" id="quizInput" class="quiz-input" placeholder="Type your answer...">
+                        <button id="checkAnswer" class="btn-primary">Check</button>
+                    </div>
+
+                    <!-- Navigation -->
+                    <div class="card-navigation">
+                        <button id="prevCard" class="btn-nav">← Previous</button>
+                        <div class="card-actions">
+                            <button id="markUnknown" class="btn-action btn-unknown">✗ Don't Know</button>
+                            <button id="markKnown" class="btn-action btn-known">✓ Know</button>
+                        </div>
+                        <button id="nextCard" class="btn-nav">Next →</button>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="study-stats">
+                        <span id="knownCount" class="stat known">Known: 0</span>
+                        <span id="unknownCount" class="stat unknown">Unknown: 0</span>
+                    </div>
+                </div>
+
+                <div id="emptyStudy" class="empty-state hidden">
+                    <p>Select a deck to start studying</p>
+                    <button id="goToDecks" class="btn-primary">Browse Decks</button>
+                </div>
+            </section>
+
+            <!-- Create View -->
+            <section id="createView" class="view">
+                <div class="create-container">
+                    <h2>Create New Deck</h2>
+                    <div class="form-group">
+                        <label for="newDeckTitle">Deck Title</label>
+                        <input type="text" id="newDeckTitle" class="form-input" placeholder="e.g., Spanish Vocabulary">
+                    </div>
+                    <div id="cardsToAdd" class="cards-to-add">
+                        <div class="card-form">
+                            <input type="text" class="card-front-input" placeholder="Front (question/term)">
+                            <input type="text" class="card-back-input" placeholder="Back (answer/definition)">
+                        </div>
+                    </div>
+                    <button id="addCardForm" class="btn-secondary">+ Add Another Card</button>
+                    <button id="saveDeck" class="btn-primary">Save Deck</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Add Deck Modal -->
+        <div id="addDeckModal" class="modal hidden">
+            <div class="modal-content">
+                <h3>Create New Deck</h3>
+                <input type="text" id="modalDeckTitle" class="form-input" placeholder="Deck title">
+                <div class="modal-actions">
+                    <button id="cancelDeck" class="btn-secondary">Cancel</button>
+                    <button id="confirmDeck" class="btn-primary">Create</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Card Modal -->
+        <div id="editCardModal" class="modal hidden">
+            <div class="modal-content">
+                <h3>Edit Card</h3>
+                <input type="text" id="editCardFront" class="form-input" placeholder="Front">
+                <input type="text" id="editCardBack" class="form-input" placeholder="Back">
+                <div class="modal-actions">
+                    <button id="cancelEdit" class="btn-secondary">Cancel</button>
+                    <button id="deleteCard" class="btn-danger">Delete</button>
+                    <button id="saveEdit" class="btn-primary">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
